@@ -239,7 +239,18 @@
   .tag .connect-chip { display: inline-flex; align-items: center; gap: 3px; background: var(--gray-bg); border: 1px solid var(--gray-bd); border-radius: 5px; padding: 2px 7px; font-size: 10px; font-weight: 600; color: var(--black); }
   .tag.petite .connect-chip { font-size: 6px; padding: 1px 4px; }
 
-  .tag .notes-block { background: var(--gray-bg); border: 1px solid var(--gray-bd); border-radius: 6px; padding: 6px 10px; margin: 8px 0; font-size: 11px; font-weight: 500; color: #444; font-style: italic; line-height: 1.4; min-height: 24px; }
+.tag .notes-block {
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin: 8px 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: #444;
+  font-style: normal;
+  line-height: 1.4;
+  min-height: 24px;
+  overflow: hidden;
+}
   .tag.petite .notes-block { font-size: 7px; padding: 3px 6px; margin: 4px 0; }
 
   .tag .footer { display: flex; align-items: flex-end; justify-content: space-between; margin-top: auto; }
@@ -268,6 +279,12 @@
      On utilise @page pour contrôler la mise en page.
   ══ */
   @media print {
+
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    
     @page { margin: 10mm; }
 
     header, .sidebar { display: none !important; }
@@ -626,6 +643,10 @@ function h(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
+function hml(s) {
+  return h(s).replace(/\n/g, '<br>');
+}
+
 function buildTag(size, d) {
   const sm = size === 'petite';
   const { euros, cents } = formatPrice(d.prix);
@@ -660,10 +681,10 @@ function buildTag(size, d) {
 
   const specsHtml = specs.length ? `<div class="specs">${specs.map(s=>`<div class="spec-item"><span class="spec-key">${h(s.k)}</span><span class="spec-val">${h(s.v)}</span></div>`).join('')}</div>` : '';
   const connectHtml = d.connects.length ? `<div class="connect-row">${d.connects.map(c=>`<span class="connect-chip">${c}</span>`).join('')}</div>` : '';
-  const notesHtml = (d.showNotes && d.notes) ? `<div class="notes-block">${h(d.notes)}</div>` : '';
+  const notesHtml = (d.showNotes && d.notes) ? `<div class="notes-block">${hml(d.notes)}</div>` : '';
 
   const leftParts = [];
-  if (d.showInclus)   leftParts.push(`<div class="inclus-wrap"><span class="inclus-title">Inclus</span><span class="inclus-val">${h(d.inclus)}</span></div>`);
+  if (d.showInclus)   leftParts.push(`<div class="inclus-wrap"><span class="inclus-title">Inclus</span><span class="inclus-val">${hml(d.inclus)}</span></div>`);
   if (d.showGarantie) leftParts.push(`<span class="garantie-badge"><svg width="${ico}" height="${ico}" viewBox="0 0 10 10" fill="none"><path d="M5 1L9 3v3c0 2-4 4-4 4S1 8 1 6V3L5 1z" stroke="#1A7A3B" stroke-width="1.2" fill="none"/></svg> Garantie ${h(d.garantie)}</span>`);
   const leftCol = leftParts.length ? `<div class="left-col">${leftParts.join('')}</div>` : `<div></div>`;
 
@@ -692,6 +713,7 @@ function update() {
   const d = getData();
   document.getElementById('tag-grande').innerHTML = buildTag('grande', d);
   document.getElementById('tag-petite').innerHTML = buildTag('petite', d);
+  document.title = 'i Store Media — ' + (d.showNom && d.nom ? d.nom : 'Étiquette');
 }
 
 setEtat('tbon');
