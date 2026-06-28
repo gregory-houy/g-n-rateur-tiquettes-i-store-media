@@ -284,7 +284,7 @@
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
-    
+
     @page { margin: 10mm; }
 
     header, .sidebar { display: none !important; }
@@ -382,6 +382,35 @@
     .tag.petite .status-row     { gap: 0.8mm; margin-top: 0.8mm; }
     .tag.petite .model-row      { gap: 0.8mm; margin-top: 0.5mm; }
   }
+
+
+
+.connect-item-port {
+  display: flex; flex-direction: column;
+  padding: 7px 10px; border: 1px solid var(--gray-bd);
+  border-radius: 8px; transition: all .15s; cursor: pointer;
+}
+.connect-item-port.checked { border-color: var(--blue); background: var(--blue-lt); }
+.connect-item-port:hover { border-color: var(--blue); background: var(--blue-lt); }
+
+.port-qty-row {
+  display: none; align-items: center; gap: 6px;
+  margin-top: 6px; padding-top: 6px;
+  border-top: 1px solid var(--gray-bd);
+}
+.connect-item-port.checked .port-qty-row { display: flex; }
+
+.port-qty-label { font-size: 11px; font-weight: 600; color: var(--gray-md); }
+
+.port-qty {
+  width: 40px; padding: 2px 4px; border: 1px solid var(--gray-bd);
+  border-radius: 6px; font-family: inherit; font-size: 12px; font-weight: 700;
+  color: var(--blue-dk); background: var(--white); text-align: center;
+  outline: none; -moz-appearance: textfield;
+}
+.port-qty::-webkit-outer-spin-button,
+.port-qty::-webkit-inner-spin-button { -webkit-appearance: none; }
+.port-qty:focus { border-color: var(--blue); }
 </style>
 </head>
 <body>
@@ -468,32 +497,83 @@
     </div>
 
     <p class="sec-title">Connectivité</p>
-    <div class="connect-grid" id="connect-grid">
-      <label class="connect-item checked" id="ci-wifi">
-        <input type="checkbox" checked onchange="toggleConnect(this,'ci-wifi')"> <span>📶 WiFi</span>
-      </label>
-      <label class="connect-item checked" id="ci-bt">
-        <input type="checkbox" checked onchange="toggleConnect(this,'ci-bt')"> <span>🔵 Bluetooth</span>
-      </label>
-      <label class="connect-item" id="ci-4g">
-        <input type="checkbox" onchange="toggleConnect(this,'ci-4g')"> <span>📡 4G/LTE</span>
-      </label>
-      <label class="connect-item" id="ci-5g">
-        <input type="checkbox" onchange="toggleConnect(this,'ci-5g')"> <span>📡 5G</span>
-      </label>
-      <label class="connect-item checked" id="ci-usbc">
-        <input type="checkbox" checked onchange="toggleConnect(this,'ci-usbc')"> <span>⚡ USB-C</span>
-      </label>
-      <label class="connect-item" id="ci-lightning">
-        <input type="checkbox" onchange="toggleConnect(this,'ci-lightning')"> <span>⚡ Lightning</span>
-      </label>
-      <label class="connect-item checked" id="ci-tb">
-        <input type="checkbox" checked onchange="toggleConnect(this,'ci-tb')"> <span>⚡ Thunderbolt</span>
-      </label>
-      <label class="connect-item" id="ci-magsafe">
-        <input type="checkbox" onchange="toggleConnect(this,'ci-magsafe')"> <span>🔋 MagSafe</span>
-      </label>
+
+
+
+
+
+
+<div class="connect-grid" id="connect-grid">
+  <label class="connect-item checked" id="ci-wifi">
+    <input type="checkbox" checked onchange="toggleConnect(this,'ci-wifi')"> <span>📶 WiFi</span>
+  </label>
+  <label class="connect-item checked" id="ci-bt">
+    <input type="checkbox" checked onchange="toggleConnect(this,'ci-bt')"> <span>🔵 Bluetooth</span>
+  </label>
+  <label class="connect-item" id="ci-4g">
+    <input type="checkbox" onchange="toggleConnect(this,'ci-4g')"> <span>📡 4G/LTE</span>
+  </label>
+  <label class="connect-item" id="ci-5g">
+    <input type="checkbox" onchange="toggleConnect(this,'ci-5g')"> <span>📡 5G</span>
+  </label>
+
+  <!-- Ports avec quantité intégrée -->
+  <div class="connect-item-port checked" id="ci-usbc">
+    <label style="display:flex;align-items:center;gap:7px;flex:1;cursor:pointer">
+      <input type="checkbox" checked onchange="toggleConnect(this,'ci-usbc')"> <span>⚡ USB-C</span>
+    </label>
+    <div class="port-qty-row" id="qty-row-usbc">
+      <span class="port-qty-label">Quantité</span>
+      <input class="port-qty" type="number" id="f-qty-usbc" value="2" min="1" max="9" onclick="event.stopPropagation()" oninput="update()">
     </div>
+  </div>
+
+  <div class="connect-item-port" id="ci-usba">
+    <label style="display:flex;align-items:center;gap:7px;flex:1;cursor:pointer">
+      <input type="checkbox" onchange="toggleConnect(this,'ci-usba')"> <span>⚡ USB-A</span>
+    </label>
+    <div class="port-qty-row" id="qty-row-usba">
+      <span class="port-qty-label">Quantité</span>
+      <input class="port-qty" type="number" id="f-qty-usba" value="1" min="1" max="9" onclick="event.stopPropagation()" oninput="update()">
+    </div>
+  </div>
+
+  <div class="connect-item-port" id="ci-lightning">
+    <label style="display:flex;align-items:center;gap:7px;flex:1;cursor:pointer">
+      <input type="checkbox" onchange="toggleConnect(this,'ci-lightning')"> <span>⚡ Lightning</span>
+    </label>
+    <div class="port-qty-row" id="qty-row-lightning">
+      <span class="port-qty-label">Quantité</span>
+      <input class="port-qty" type="number" id="f-qty-lightning" value="1" min="1" max="9" onclick="event.stopPropagation()" oninput="update()">
+    </div>
+  </div>
+
+  <div class="connect-item-port checked" id="ci-tb">
+    <label style="display:flex;align-items:center;gap:7px;flex:1;cursor:pointer">
+      <input type="checkbox" checked onchange="toggleConnect(this,'ci-tb')"> <span>⚡ Thunderbolt</span>
+    </label>
+    <div class="port-qty-row" id="qty-row-tb">
+      <span class="port-qty-label">Quantité</span>
+      <input class="port-qty" type="number" id="f-qty-tb" value="2" min="1" max="9" onclick="event.stopPropagation()" oninput="update()">
+    </div>
+  </div>
+
+  <div class="connect-item-port" id="ci-magsafe">
+    <label style="display:flex;align-items:center;gap:7px;flex:1;cursor:pointer">
+      <input type="checkbox" onchange="toggleConnect(this,'ci-magsafe')"> <span>🔋 MagSafe</span>
+    </label>
+    <div class="port-qty-row" id="qty-row-magsafe">
+      <span class="port-qty-label">Quantité</span>
+      <input class="port-qty" type="number" id="f-qty-magsafe" value="1" min="1" max="9" onclick="event.stopPropagation()" oninput="update()">
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
 
     <p class="sec-title">Informations de vente</p>
     <div class="row2">
@@ -583,21 +663,35 @@ function toggleConnect(cb, id) {
 }
 
 function getConnects() {
-  const map = {
-    'ci-wifi':      '📶 WiFi',
-    'ci-bt':        '🔵 Bluetooth',
-    'ci-4g':        '📡 4G',
-    'ci-5g':        '📡 5G',
-    'ci-usbc':      '⚡ USB-C',
-    'ci-lightning': '⚡ Lightning',
-    'ci-tb':        '⚡ Thunderbolt',
-    'ci-magsafe':   '🔋 MagSafe',
+  const ports = {
+    'ci-usbc':      { label: '⚡ USB-C',       qtyId: 'f-qty-usbc' },
+    'ci-usba':      { label: '⚡ USB-A',       qtyId: 'f-qty-usba' },
+    'ci-lightning': { label: '⚡ Lightning',   qtyId: 'f-qty-lightning' },
+    'ci-tb':        { label: '⚡ Thunderbolt', qtyId: 'f-qty-tb' },
+    'ci-magsafe':   { label: '🔋 MagSafe',    qtyId: 'f-qty-magsafe' },
   };
-  return Object.entries(map)
-    .filter(([id]) => document.getElementById(id)?.classList.contains('checked'))
-    .map(([, label]) => label);
-}
+  const simple = {
+    'ci-wifi': '📶 WiFi',
+    'ci-bt':   '🔵 Bluetooth',
+    'ci-4g':   '📡 4G',
+    'ci-5g':   '📡 5G',
+  };
 
+  const result = [];
+
+  Object.entries(simple).forEach(([id, label]) => {
+    if (document.getElementById(id)?.classList.contains('checked')) result.push(label);
+  });
+
+  Object.entries(ports).forEach(([id, cfg]) => {
+    if (document.getElementById(id)?.classList.contains('checked')) {
+      const qty = parseInt(document.getElementById(cfg.qtyId)?.value) || 1;
+      result.push(qty > 1 ? `${cfg.label} ×${qty}` : cfg.label);
+    }
+  });
+
+  return result;
+}
 function toggleField(id, cb) {
   const wrap = document.getElementById(id);
   wrap.classList.toggle('hidden-field', !cb.checked);
