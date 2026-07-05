@@ -435,7 +435,7 @@
     <p class="sec-title">Type de produit</p>
     <div class="neuf-occ-switch">
       <button id="btn-neuf" class="active-neuf" onclick="setNeufOcc('neuf')">✦ Neuf</button>
-      <button id="btn-occ"  onclick="setNeufOcc('occ')">↩ Occasion</button>
+      <button id="btn-occ"  onclick="setNeufOcc('occ')">↩ Reconditionné</button>
     </div>
 
     <div id="etat-section" class="etat-section hidden">
@@ -748,7 +748,7 @@ function buildTag(size, d) {
 
   const noBadge = d.neufOcc === 'neuf'
     ? `<span class="badge-neuf">Neuf</span>`
-    : `<span class="badge-occ">Occasion</span>`;
+    : `<span class="badge-occ">Reconditionné</span>`;
 
   let etatBadge = '';
   if (d.neufOcc === 'occ') {
